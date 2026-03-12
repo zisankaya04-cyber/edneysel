@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Analiz Sonucu</title>
+    <style>
+        /* BODY - ARKA PLAN AYARLARI */
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding-top: 100px;
+
+            /* ARKA PLAN RESMİ */
+            background-image: url("arkaplan.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh;
+        }
+
+        /* SONUÇ YAZISI */
+        #result {
+            font-size: 24px;
+            color: black ;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.7); /* yazıyı arka planda okunabilir yapar */
+        }
+
+        /* BUTON */
+        #playButton {
+            padding: 10px 20px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        /* Analiz animasyonu */
+        @keyframes pulse {
+            0% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+            100% { opacity: 0.3; transform: scale(1); }
+        }
+
+        #result span#animText {
+            display: inline-block;
+            animation: pulse 1s infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="result">
+        <span id="animText">Sonuç analiz ediliyor</span><span id="dots"></span>
+    </div>
+
+    <button id="playButton">Müziği Başlat</button>
+
+    <audio id="myAudio" src="m.mp3" preload="auto"></audio>
+
+    <script>
+        const dots = document.getElementById("dots");
+        let dotCount = 0;
+
+        // Nokta animasyonu
+        const dotInterval = setInterval(() => {
+            dotCount = (dotCount + 1) % 4;
+            dots.innerText = '.'.repeat(dotCount);
+        }, 500);
+
+        // 3 dakika sonra yazıyı değiştir
+        setTimeout(() => {
+            clearInterval(dotInterval);
+            document.getElementById("result").innerText =
+                "Yapılan analizler sonucunda katılım sağlayan kişiler arasında ortalamanın üstündesiniz";
+        }, 180000);
+
+        // Müzik butonu
+        const playButton = document.getElementById("playButton");
+        const audio = document.getElementById("myAudio");
+
+        playButton.addEventListener("click", () => {
+            audio.play();
+            playButton.disabled = true;
+            playButton.innerText = "Müzik Çalıyor...";
+        });
+    </script>
+
+</body>
+</html>
